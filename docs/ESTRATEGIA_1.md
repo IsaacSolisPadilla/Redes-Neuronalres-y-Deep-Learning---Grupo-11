@@ -23,7 +23,7 @@ Con 15 000 imágenes y solo 3 clases este problema es fácil: esperad accuracies
 
 | # | Arquitectura | Regularización | LR / Optim. | Épocas | Acc. val | Acc. test | Decisión |
 |---|---|---|---|---|---|---|---|
-| 0 | 3 bloques 32-64-128 | ninguna | 1e-3 Adam | | | — | baseline |
+| 0 | 3 bloques 32-64-128, Flatten, Dense 128 (4,29 M parám.) | ninguna | 1e-3 Adam | 25 | 0.984 (ép. 16) | — | baseline. Sobreajuste desde la época 4 (mín. val_loss 0.075 → 0.187 al final; train acc 1.000). Siguiente: reducir la Dense (GAP / más bloques) |
 | 1 | | | | | | — | |
 
 Solo la fila final rellena *Acc. test*.
