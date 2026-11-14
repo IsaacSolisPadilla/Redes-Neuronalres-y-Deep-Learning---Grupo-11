@@ -1,0 +1,7 @@
+kaggle.json
+*.keras
+*.h5
+my_dataset/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store

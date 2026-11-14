@@ -1,0 +1,37 @@
+# Estrategia 1 — CNN desde cero (Equipo A)
+
+Notebook: `notebooks/01_estrategia1_scratch.ipynb` · Rama: `estrategia-1-scratch`
+
+No se trata de acertar a la primera, sino de dejar por escrito una **secuencia de experimentos** donde cada decisión esté respaldada por una métrica. El profesor evalúa el razonamiento tanto como el resultado.
+
+## Pasos
+
+1. **Baseline sin regularización.** 3 bloques `Conv + MaxPooling`, `Flatten`, `Dense`. Sin dropout, sin BN, sin augmentation. Es a propósito: necesitáis *ver* el sobreajuste para justificar después cada técnica.
+2. **Arquitectura.** Variad **un factor cada vez**: profundidad (3/4/5 bloques), anchura (32-64-128 vs. 64-128-256), kernel 3×3 vs. 5×5, `Flatten` vs. `GlobalAveragePooling2D`.
+3. **Regularización** (lo que más puntúa), añadiéndolas **de una en una**:
+   - Batch Normalization
+   - Dropout (0.2 / 0.3 / 0.5)
+   - Weight regularization `l2(1e-4)` vs. `l2(1e-3)`
+   - Data augmentation (flip horizontal, rotación y zoom suaves; **flip vertical no**: un zapato boca abajo no existe en el dataset)
+   - Early stopping + ReduceLROnPlateau
+4. **Hiperparámetros.** Adam vs. SGD+momentum; learning rate 1e-2 / 1e-3 / 1e-4; batch size 32 vs. 64.
+5. **Modelo final.** Entrenar la mejor configuración y evaluar **una sola vez** sobre test: accuracy, F1 macro, matriz de confusión y ejemplos de errores.
+
+Con 15 000 imágenes y solo 3 clases este problema es fácil: esperad accuracies altas desde el principio. Eso hace que el sobreajuste se vea más en la *loss* de validación que en la accuracy — mirad las dos curvas.
+
+## Tabla de experimentos (mantenedla viva, no la rellenéis al final)
+
+| # | Arquitectura | Regularización | LR / Optim. | Épocas | Acc. val | Acc. test | Decisión |
+|---|---|---|---|---|---|---|---|
+| 0 | 3 bloques 32-64-128 | ninguna | 1e-3 Adam | | | — | baseline |
+| 1 | | | | | | — | |
+
+Solo la fila final rellena *Acc. test*.
+
+## Hecho cuando
+
+- [ ] 6–8 experimentos documentados con su justificación
+- [ ] Las 5 técnicas de regularización usadas y comentadas
+- [ ] Curvas generadas en el notebook
+- [ ] Evaluación final sobre test + matriz de confusión
+- [ ] Notebook ejecutado de arriba abajo sin errores
