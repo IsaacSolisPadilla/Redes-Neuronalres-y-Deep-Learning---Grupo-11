@@ -1,0 +1,47 @@
+{
+ "estrategia": "E1 - CNN desde cero",
+ "arquitectura": "exp2_4bloques: {'filtros': (32, 64, 128, 256)}",
+ "regularizacion": [
+  "batch_norm",
+  "dropout",
+  "early_stopping",
+  "reduce_lr"
+ ],
+ "img_size": [
+  128,
+  128
+ ],
+ "optimizador": "Adam",
+ "learning_rate": 0.001,
+ "batch_size": 32,
+ "params": 2487523,
+ "epocas": 30,
+ "minutos": 4.4,
+ "accuracy": 0.9898,
+ "precision_macro": 0.9898,
+ "recall_macro": 0.9898,
+ "f1_macro": 0.9898,
+ "azar": 0.3333,
+ "matriz_confusion": [
+  [
+   744,
+   1,
+   3
+  ],
+  [
+   3,
+   735,
+   6
+  ],
+  [
+   4,
+   6,
+   758
+  ]
+ ],
+ "clases": [
+  "Boot",
+  "Sandal",
+  "Shoe"
+ ]
+}
