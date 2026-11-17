@@ -43,17 +43,3 @@ En Colab: *Entorno de ejecución → Cambiar tipo de entorno → GPU*.
 ## Entrega
 
 Un único PDF por alumno, generado con `nbconvert` desde el notebook de memoria, con **todas las salidas visibles** (el entrenamiento tiene que verse). Nada de redes sin entrenar.
-
-Repaso antes de entregar, según el enunciado:
-
-- [ ] El PDF incluye el **enunciado** y su **ejecución** (sección 0 de la memoria)
-- [ ] Aparece el proceso completo de **las dos** estrategias: carga, inspección, acondicionamiento, entrenamiento y validación
-- [ ] Las redes están **entrenadas** y se ve el proceso (log de `fit`, curvas)
-- [ ] Todas las gráficas se **generan en el notebook**, ninguna pegada como imagen
-- [ ] Secciones y subsecciones numeradas, para que el PDF salga ordenado
-- [ ] Comentarios concisos en el código
-- [ ] Última sección de **discusión y conclusiones**
-- [ ] Se trabaja respecto a un `BASE_FOLDER`
-- [ ] Los datos se cargan con la **API de Kaggle**, mediante una función
-- [ ] `Restart & Run All` sin errores antes de generar el PDF
-- [ ] El PDF lo sube **cada integrante** a CampusVIU
