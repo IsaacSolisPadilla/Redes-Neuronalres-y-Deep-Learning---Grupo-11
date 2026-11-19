@@ -1,0 +1,46 @@
+{
+ "estrategia": "E1 - CNN residual desde cero",
+ "arquitectura": "res2_3etapas: {'etapas': (32, 64, 128), 'bloques_por_etapa': 2}",
+ "regularizacion": [
+  "batch_norm",
+  "early_stopping",
+  "reduce_lr"
+ ],
+ "img_size": [
+  128,
+  128
+ ],
+ "optimizador": "Adam",
+ "learning_rate": 0.001,
+ "batch_size": 32,
+ "params": 697955,
+ "epocas": 29,
+ "minutos": 6.5,
+ "accuracy": 0.9916,
+ "precision_macro": 0.9917,
+ "recall_macro": 0.9916,
+ "f1_macro": 0.9916,
+ "azar": 0.3333,
+ "matriz_confusion": [
+  [
+   746,
+   0,
+   2
+  ],
+  [
+   0,
+   734,
+   10
+  ],
+  [
+   2,
+   5,
+   761
+  ]
+ ],
+ "clases": [
+  "Boot",
+  "Sandal",
+  "Shoe"
+ ]
+}
