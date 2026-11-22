@@ -1,105 +1,113 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8">
-<title>Anexo - Prompts utilizados</title>
+<html lang="es"><head><meta charset="utf-8"><title>Anexo — Prompts utilizados en la Estrategia 1</title>
 <style>
   @page { margin: 2cm; }
-  body { font-family: Georgia, 'Times New Roman', serif; font-size: 11pt; line-height: 1.5;
+  body { font-family: Georgia, 'Times New Roman', serif; font-size: 10.5pt; line-height: 1.45;
          color: #1a1a1a; max-width: 17cm; margin: 2cm auto; }
-  h1 { font-size: 19pt; margin: 0 0 .2em; }
-  h2 { font-size: 14pt; margin: 1.6em 0 .5em; border-bottom: 1px solid #ccc; padding-bottom: .2em;
-       page-break-after: avoid; }
-  h3 { font-size: 12pt; margin: .4em 0; color: #333; page-break-after: avoid; }
-  p { margin: .5em 0; text-align: justify; }
-  blockquote { margin: .5em 0 .9em 0; padding: .5em .9em; border-left: 3px solid #888;
-               background: #f6f6f6; font-style: italic; page-break-inside: avoid; }
-  code { font-family: 'SF Mono', Menlo, monospace; font-size: 9.5pt; background: #f0f0f0;
-         padding: .1em .3em; border-radius: 3px; }
-  hr { border: 0; border-top: 1px solid #ddd; margin: 1.6em 0; }
-  ul { margin: .5em 0; padding-left: 1.3em; }
-  li { margin: .3em 0; text-align: justify; }
+  h2 { font-size: 16pt; margin: 0 0 .3em; }
+  h3 { font-size: 12pt; margin: .6em 0 .2em; }
+  h4 { font-size: 11.5pt; margin: 1.5em 0 .6em; padding-bottom: .2em;
+       border-bottom: 1px solid #ccc; page-break-after: avoid; }
+  p { margin: .35em 0; }
+  blockquote { margin: .8em 0; padding: .6em .9em; border-left: 3px solid #999;
+               background: #f6f6f6; font-size: 9.5pt; text-align: justify; }
+  ol { padding-left: 1.6em; margin: .4em 0; }
+  li { margin: .55em 0; page-break-inside: avoid; }
+  .fin { margin: .1em 0 0 0; font-size: 9.5pt; color: #444; }
+  .obs { margin: .45em 0; text-align: justify; }
+  code { font-family: Menlo, monospace; font-size: 9pt; background: #f0f0f0;
+         padding: .05em .3em; border-radius: 3px; }
+  hr { border: 0; border-top: 1px solid #ddd; margin: 1.4em 0; }
   a { color: #1a1a1a; }
 </style></head><body>
-<h1>Anexo — Prompts utilizados en la Estrategia 1</h1>
+<h2>Anexo — Prompts utilizados en la Estrategia 1</h2>
 <h3>Integrante: Isaac Solís Padilla</h3>
 <p><strong>Grupo 11 — Equipo A</strong> | <em>Redes entrenadas desde cero</em> (CNN secuencial / CNN residual) | Noviembre de 2026 | Herramienta: <strong>Claude (Anthropic)</strong></p>
-<blockquote>Relación de los mensajes más relevantes enviados a Claude durante el desarrollo, la revisión y la redacción de la Estrategia 1, agrupados por fase de trabajo. El texto de cada <em>prompt</em> es el original, erratas incluidas. Cuando el mensaje llevaba un fichero adjunto o una salida de ejecución pegada, se indica entre corchetes.</blockquote>
-<p>&gt;</p>
-<blockquote>Se han omitido los mensajes de trámite (operaciones de <code>git</code>, confirmaciones y preguntas de una línea) por no aportar información sobre el desarrollo técnico.</blockquote>
-<p>&gt;</p>
-<blockquote><strong>Sobre el uso de la herramienta.</strong> Claude se empleó para construir el andamiaje de los notebooks, proponer el diseño de los experimentos, revisar el trabajo propio y del otro equipo, y redactar los análisis a partir de resultados ya obtenidos. <strong>Todos los entrenamientos se ejecutaron en Google Colab por los integrantes del grupo</strong>, y las cifras que aparecen en los análisis proceden de esas ejecuciones, no del modelo.</blockquote>
 <hr>
-<h2>Fase 1 — Diseño del proyecto y del reparto de trabajo</h2>
-<p><strong>1.</strong> <em>[adjunto: enunciado de la actividad en PDF]</em></p>
-<blockquote>pon este proyecto y lo vamos a hacer dos grupos de dos personas, creame el proyecto, para despues subirlo a un proyecto de github, para que cada grupo trabaje en su estrategia, y que ponga como que hay que hacer con cada estrategia</blockquote>
-<p>Resultado: estructura inicial del repositorio, documento de pasos por estrategia y acuerdos comunes entre equipos (semilla, particiones 70/15/15, <code>batch_size</code>, métricas).</p>
-<p><strong>2.</strong></p>
-<blockquote>no no, yo no quiero que este hecho, yo quiero que le dejes los pasos para hacerlo nosotros, no se si me explico, el entorno preparado con todo pero para hacerlo nosotros</blockquote>
-<p>Resultado: los notebooks pasan de solución completa a <strong>esqueletos guiados</strong> con celdas <code>TODO</code>, instrucciones y pistas. Decisión deliberada para que el código lo escribiera el grupo.</p>
-<p><strong>3.</strong> <em>[adjunto: notebook del profesor]</em></p>
-<blockquote>necesito que el proyecto este menos completo, a nosotros nos han pasado este ipynb y este es nuestro data set supuestamente https://bit.ly/3U0QpZj, quiero que dejes algo configurado, pero que no sea mucho</blockquote>
-<p>Resultado: reducción del andamiaje y configuración del dataset asignado (<em>Shoe vs Sandal vs Boot</em>). Se identificó que es un <strong>dataset público</strong>, no una competición, por lo que la descarga del notebook del profesor no servía tal cual.</p>
-<p><strong>4.</strong> <em>[adjunto: enunciado de la actividad]</em></p>
-<blockquote>Tu has tenido en cuenta estas indicaciones? para la entrega final?</blockquote>
-<p>Resultado: auditoría del proyecto contra las normas del enunciado. Se detectaron dos incumplimientos: el enunciado no estaba incluido en la memoria y la descarga de datos no estaba encapsulada en una función, como el enunciado recomienda.</p>
+<h4>Sesión 1: Diseño del proyecto y reparto del trabajo (10–12 nov)</h4>
+<ol>
+<li value="1"><strong>«pon este proyecto y lo vamos a hacer dos grupos de dos personas, creame el proyecto, para despues subirlo a un proyecto de github, para que cada grupo trabaje en su estrategia, y que ponga como que hay que hacer con cada estrategia»</strong> <code>[se adjunta el enunciado de la actividad]</code>
+<div class="fin"><em>Finalidad:</em> crear la estructura del repositorio, el reparto por equipos y los acuerdos comunes entre estrategias (semilla, particiones 70/15/15, <em>batch size</em> y métricas).</div>
+</li>
+<li value="2"><strong>«no no, yo no quiero que este hecho, yo quiero que le dejes los pasos para hacerlo nosotros, no se si me explico, el entorno preparado con todo pero para hacerlo nosotros»</strong>
+<div class="fin"><em>Finalidad:</em> convertir los <em>notebooks</em> de solución completa en esqueletos guiados con celdas <code>TODO</code>, para escribir el código el propio grupo.</div>
+</li>
+<li value="3"><strong>«necesito que el proyecto este menos completo, a nosotros nos han pasado este ipynb y este es nuestro data set supuestamente https://bit.ly/3U0QpZj, quiero que dejes algo configurado, pero que no sea mucho»</strong> <code>[se adjunta el notebook del profesor]</code>
+<div class="fin"><em>Finalidad:</em> reducir el andamiaje y configurar el dataset asignado; se identifica que es un <em>dataset</em> público y no una competición, por lo que la descarga de la plantilla no sirve tal cual.</div>
+</li>
+<li value="4"><strong>«Tu has tenido en cuenta estas indicaciones? para la entrega final?»</strong> <code>[se adjunta el enunciado de la actividad]</code>
+<div class="fin"><em>Finalidad:</em> auditar el proyecto contra las normas del enunciado; se detecta que falta incluir el enunciado en la memoria y encapsular la descarga en una función.</div>
+</li>
+</ol>
 <hr>
-<h2>Fase 2 — Desarrollo de la primera solución (CNN secuencial)</h2>
-<p><strong>5.</strong></p>
-<blockquote>pues venga, rellena aquí la fase 4, y yo la copio y pego en el colab</blockquote>
-<p>Resultado: celdas de la sección de <strong>regularización</strong>, diseñadas para añadir una técnica cada vez (BatchNorm, Dropout, L2, <em>data augmentation</em>) sobre la arquitectura ganadora, de forma que la mejora pudiera atribuirse a una sola causa.</p>
-<p><strong>6.</strong></p>
-<blockquote>ve haciendo el 5 y el 6</blockquote>
-<p>Resultado: secciones de <strong>hiperparámetros</strong> (barrido de <em>learning rate</em> y comparación de optimizadores) y de <strong>modelo final</strong>, con evaluación única sobre test, matriz de confusión y análisis de errores.</p>
-<p><strong>7.</strong></p>
-<blockquote>esto lo has hecho para que una vez que se ha entrenado, no haga falta otra vez no?</blockquote>
-<p>Resultado: aclaración del mecanismo de caché de entrenamientos (guardado del <em>history</em> en JSON) y advertencia de que para el PDF final hay que reentrenar, porque el enunciado exige <strong>evidenciar el entrenamiento</strong>.</p>
-<p><strong>8.</strong></p>
-<blockquote>me dicen que el 6,2 tiene algo mal que no cumple los requisitos y no se porque, revisalo pero no cambies nada</blockquote>
-<p>Resultado: revisión de la celda de evaluación. Se identificó que la comprobación usada para decidir si recargar el modelo dependía de la versión de Keras y podía fallar en silencio, evaluando una red sin entrenar.</p>
-<p><strong>9.</strong></p>
-<blockquote>vale ahora, rellena lo que falta con los outputs que tenemos</blockquote>
-<p>Resultado: redacción de los análisis de arquitectura, regularización, hiperparámetros y test <strong>a partir de los resultados ya ejecutados</strong>, incluida la observación de que ninguna técnica de regularización mejoraba la <em>accuracy</em> y que el efecto real estaba en la <code>val_loss</code>.</p>
-<p><strong>10.</strong> <em>[adjunto: revisión realizada por otro modelo de lenguaje]</em></p>
-<blockquote>Otro claude, tu hermano, me ha dicho esto, tu que opinas?</blockquote>
-<p>Resultado: verificación punto por punto de una revisión externa contra los datos del notebook. Cuatro de las cinco observaciones se confirmaron y una se refutó parcialmente tras inspeccionar la figura de errores.</p>
-<p><strong>11.</strong></p>
-<blockquote>vale, arregla el 1 y el 2 que son los principales</blockquote>
-<p>Resultado: corrección de dos errores de interpretación. El primero, que la comparación validación → test citaba la época de mayor <em>accuracy</em> en lugar de la época restaurada por el <code>EarlyStopping</code>. El segundo, que un arranque anómalo del entrenamiento se había atribuido a un aviso de Keras cuando la causa real era la BatchNormalization.</p>
+<h4>Sesión 2: Desarrollo de la primera solución, CNN secuencial (14–15 nov)</h4>
+<ol>
+<li value="5"><strong>«pues venga, rellena aquí la fase 4, y yo la copio y pego en el colab»</strong>
+<div class="fin"><em>Finalidad:</em> construir la sección de regularización añadiendo una técnica cada vez (BatchNorm, Dropout, L2, <em>data augmentation</em>) sobre la arquitectura ganadora.</div>
+</li>
+<li value="6"><strong>«pero añademelo aquí, en el proyecto de aquí, para que yo vea en que celda va 100%»</strong>
+<div class="fin"><em>Finalidad:</em> insertar las celdas en el <em>notebook</em> del repositorio en lugar de entregarlas sueltas, para saber su posición exacta.</div>
+</li>
+<li value="7"><strong>«ve haciendo el 5 y el 6»</strong>
+<div class="fin"><em>Finalidad:</em> secciones de hiperparámetros (barrido de <em>learning rate</em> y optimizadores) y de modelo final, con evaluación única sobre test y análisis de errores.</div>
+</li>
+<li value="8"><strong>«esto lo has hecho para que una vez que se ha entrenado, no haga falta otra vez no?»</strong>
+<div class="fin"><em>Finalidad:</em> entender el mecanismo de caché de entrenamientos en JSON; se advierte de que para el PDF final hay que reentrenar porque el enunciado exige evidenciar el entrenamiento.</div>
+</li>
+<li value="9"><strong>«me dicen que el 6,2 tiene algo mal que no cumple los requisitos y no se porque, revisalo pero no cambies nada»</strong>
+<div class="fin"><em>Finalidad:</em> revisar la celda de evaluación; se detecta que la comprobación para recargar el modelo dependía de la versión de Keras y podía evaluar una red sin entrenar.</div>
+</li>
+<li value="10"><strong>«vale ahora, rellena lo que falta con los outputs que tenemos»</strong>
+<div class="fin"><em>Finalidad:</em> redactar los análisis de arquitectura, regularización, hiperparámetros y test a partir de los resultados ya ejecutados.</div>
+</li>
+<li value="11"><strong>«Otro claude, tu hermano, me ha dicho esto, tu que opinas?»</strong> <code>[se adjunta una revisión hecha por otro modelo de lenguaje]</code>
+<div class="fin"><em>Finalidad:</em> verificar una revisión externa contra los datos del <em>notebook</em>; se confirman cuatro de sus cinco observaciones y se refuta parcialmente la quinta.</div>
+</li>
+<li value="12"><strong>«vale, arregla el 1 y el 2 que son los principales»</strong>
+<div class="fin"><em>Finalidad:</em> corregir la comparación validación → test, que citaba la época de mayor <em>accuracy</em> en vez de la restaurada por el <code>EarlyStopping</code>, y la explicación de un arranque inestable atribuido a un aviso de Keras en lugar de a la BatchNormalization.</div>
+</li>
+</ol>
 <hr>
-<h2>Fase 3 — Revisión cruzada de la Estrategia 2</h2>
-<p><strong>12.</strong></p>
-<blockquote>revisa la estrategia 2, y dime que esta bien y que esta mal, con el mismo criterio que la primera</blockquote>
-<p>Resultado: revisión del notebook del equipo B. Se detectó que la arquitectura se estaba eligiendo con el conjunto de test, que varias tablas no coincidían con las salidas y que faltaban secciones.</p>
-<p><strong>13.</strong></p>
-<blockquote>Esto viene por el enunciado o porque viene esta decicion de usar una unica vez el test</blockquote>
-<p>Resultado: aclaración de que la regla de evaluar el test una sola vez <strong>no está en el enunciado</strong>, sino en los acuerdos internos del grupo y en la práctica estándar, y de cuál es su impacto real.</p>
-<p><strong>14.</strong></p>
-<blockquote>Como es mejor hacerlo, como esta en la 1 o en la 2, y que ventajas e incovenientes tienen ambos</blockquote>
-<p>Resultado: discusión metodológica sobre selección de modelos con validación frente a test, el sesgo que introduce elegir con el test y la validación cruzada como alternativa más rigurosa.</p>
-<p><strong>15.</strong></p>
-<blockquote>entonces que me estas diciendo que en un modelo si que han usado el test para entrenar y en otro no, si es asi, dime donde esta esto, en que celda</blockquote>
-<p>Resultado: rastreo del uso de <code>test_ds</code> en el notebook, que permitió descartar que hubiera fuga de datos: el test nunca se usó para entrenar, solo para elegir entre modelos ya entrenados.</p>
+<h4>Sesión 3: Revisión cruzada de la Estrategia 2 (15–18 nov)</h4>
+<ol>
+<li value="13"><strong>«revisa la estrategia 2, y dime que esta bien y que esta mal, con el mismo criterio que la primera»</strong>
+<div class="fin"><em>Finalidad:</em> revisar el <em>notebook</em> del equipo B; se detecta que la arquitectura se elegía con el conjunto de test, que varias tablas no coincidían con las salidas y que faltaban secciones.</div>
+</li>
+<li value="14"><strong>«Esto viene por el enunciado o porque viene esta decicion de usar una unica vez el test»</strong>
+<div class="fin"><em>Finalidad:</em> aclarar que evaluar el test una sola vez no es una norma del enunciado, sino un acuerdo interno y práctica estándar, y cuál es su impacto real.</div>
+</li>
+<li value="15"><strong>«Como es mejor hacerlo, como esta en la 1 o en la 2, y que ventajas e incovenientes tienen ambos»</strong>
+<div class="fin"><em>Finalidad:</em> discutir la selección de modelos con validación frente a test, el sesgo que introduce decidir con el test y la validación cruzada como alternativa más rigurosa.</div>
+</li>
+<li value="16"><strong>«entonces que me estas diciendo que en un modelo si que han usado el test para entrenar y en otro no, si es asi, dime donde esta esto, en que celda»</strong>
+<div class="fin"><em>Finalidad:</em> rastrear el uso de <code>test_ds</code> celda a celda; se descarta que hubiera fuga de datos, ya que el test nunca se usó para entrenar.</div>
+</li>
+<li value="17"><strong>«entonces como se soluciona eso?, eliminando la celda 15 y el texto?»</strong>
+<div class="fin"><em>Finalidad:</em> decidir cómo corregirlo sin perder información, moviendo la evaluación a la sección final en lugar de borrarla.</div>
+</li>
+</ol>
 <hr>
-<h2>Fase 4 — Segunda solución (CNN residual) y cierre</h2>
-<p><strong>16.</strong> <em>[adjunto: correo del profesor con la rúbrica de evaluación]</em></p>
-<blockquote>SI QUEREMOS EL SOBRESALIENTE, QUE FALTA POR HACER EN CADA UNA DE LAS ESTRATEGIAS, A PARTE DE ARREGLAR LA ESTRATEGIA 1</blockquote>
-<p>Resultado: análisis de los requisitos de la rúbrica y propuesta de una segunda solución por bloque, con alternativas para la aportación creativa (PEFT/LoRA, Grad-CAM, detección de ruido en etiquetas, destilación).</p>
-<p><strong>17.</strong></p>
-<blockquote>venga, prepara el notebook vacio</blockquote>
-<p>Resultado: esqueleto de <code>01b_estrategia1_residual.ipynb</code>, con el reparto de secciones entre los dos integrantes del equipo y la hipótesis de partida: comprobar si las conexiones residuales permiten aprovechar la profundidad que la red secuencial no aprovechaba.</p>
-<p><strong>18.</strong></p>
-<blockquote>vale, rellena hasta el punto 3, este incluido, de la 01b</blockquote>
-<p>Resultado: implementación del bloque residual y de la red parametrizable, y diseño de los cinco experimentos de profundidad.</p>
-<p><strong>19.</strong></p>
-<blockquote>vale ahora comprueba las dos y dime que falta de las entregas en cada uno</blockquote>
-<p>Resultado: auditoría del estado de las dos estrategias. Se detectó que el notebook de la Estrategia 2 mostraba cifras de una ejecución distinta a la de su texto y sus ficheros de métricas.</p>
-<p><strong>20.</strong></p>
-<blockquote>si actualizala</blockquote>
-<p>Resultado: reescritura de la memoria final con las cuatro soluciones, cargando las métricas desde los ficheros JSON generados por cada notebook en lugar de valores escritos a mano.</p>
+<h4>Sesión 4: Segunda solución, CNN residual, y cierre (19–22 nov)</h4>
+<ol>
+<li value="18"><strong>«SI QUEREMOS EL SOBRESALIENTE, QUE FALTA POR HACER EN CADA UNA DE LAS ESTRATEGIAS, A PARTE DE ARREGLAR LA ESTRATEGIA 1»</strong> <code>[se adjunta el correo del profesor con la rúbrica]</code>
+<div class="fin"><em>Finalidad:</em> analizar los requisitos de la rúbrica y proponer una segunda solución por bloque, con alternativas para la aportación creativa (PEFT/LoRA, Grad-CAM, detección de ruido en etiquetas, destilación).</div>
+</li>
+<li value="19"><strong>«venga, prepara el notebook vacio»</strong>
+<div class="fin"><em>Finalidad:</em> crear el esqueleto de <code>01b_estrategia1_residual.ipynb</code> con el reparto de secciones entre los dos integrantes y la hipótesis de partida: comprobar si las conexiones residuales permiten aprovechar la profundidad que la red secuencial no aprovechaba.</div>
+</li>
+<li value="20"><strong>«vale, rellena hasta el punto 3, este incluido, de la 01b»</strong>
+<div class="fin"><em>Finalidad:</em> implementar el bloque residual y la red parametrizable, y diseñar los cinco experimentos de profundidad.</div>
+</li>
+<li value="21"><strong>«vale ahora comprueba las dos y dime que falta de las entregas en cada uno»</strong>
+<div class="fin"><em>Finalidad:</em> auditar el estado de las dos estrategias; se detecta que el <em>notebook</em> de la Estrategia 2 mostraba cifras de una ejecución distinta a la de su texto y sus ficheros de métricas.</div>
+</li>
+<li value="22"><strong>«si actualizala»</strong>
+<div class="fin"><em>Finalidad:</em> reescribir la memoria final con las cuatro soluciones, cargando las métricas desde los ficheros JSON de cada <em>notebook</em> en lugar de valores escritos a mano.</div>
+</li>
+</ol>
 <hr>
-<h2>Observaciones sobre el proceso</h2>
-<ul>
-<li><strong>Lo más útil</strong> no fue generar código, sino <strong>revisar</strong>: la verificación cruzada detectó un error metodológico en la Estrategia 2 (elegir la arquitectura con el test), varias tablas que no coincidían con las salidas de su propio notebook y una comprobación frágil que podía evaluar una red sin entrenar.</li>
-<li><strong>Lo que hubo que corregir del modelo</strong>: un error de formato en la generación de los notebooks que concatenaba las líneas de código, una atribución causal equivocada sobre el arranque inestable de un entrenamiento, y una comparación entre validación y test que citaba la época incorrecta.</li>
-<li><strong>Conclusión práctica</strong>: los resultados escritos en los análisis caducan en cuanto se reejecuta un notebook. Por eso la memoria final carga las métricas desde los ficheros JSON y no las lleva escritas a mano.</li>
-</ul>
+<h4>Observaciones sobre el uso de la herramienta</h4>
+<p class="obs"><strong>Lo más útil no fue generar código, sino revisar.</strong> La verificación cruzada detectó un error metodológico en la Estrategia 2 (elegir la arquitectura con el conjunto de test), varias tablas que no coincidían con las salidas de su propio <em>notebook</em> y una comprobación frágil que podía evaluar una red sin entrenar.</p>
+<p class="obs"><strong>También hubo que corregir a la herramienta:</strong> un error de formato que concatenaba las líneas de código al generar los <em>notebooks</em>, una atribución causal equivocada sobre el arranque inestable de un entrenamiento y una comparación entre validación y test que citaba la época incorrecta.</p>
+<p class="obs"><strong>Conclusión práctica:</strong> los resultados escritos a mano en los análisis caducan en cuanto se reejecuta un <em>notebook</em>. Por eso la memoria final carga las métricas desde los ficheros JSON.</p>
 </body></html>
