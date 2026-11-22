@@ -1,0 +1,58 @@
+{
+ "estrategia": "E2 - MobileNetV2 preentrenada (TL + fine-tuning)",
+ "arquitectura": "MobileNetV2 (ImageNet) + GAP + BN + Dense(128, L2 1e-4) + BN + Dropout(0.3)",
+ "regularizacion": [
+  "data_augmentation",
+  "dropout",
+  "l2",
+  "early_stopping",
+  "backbone_congelado"
+ ],
+ "img_size": [
+  224,
+  224
+ ],
+ "optimizador": "Adam",
+ "learning_rate": {
+  "transfer_learning": 0.001,
+  "fine_tuning": 1e-05
+ },
+ "batch_size": 32,
+ "capas_descongeladas": "31/154 desde block_12_expand",
+ "params": 2427971,
+ "params_entrenables": 1946307,
+ "epocas": {
+  "MobileNetV2_LayerBatch": 10,
+  "MobileNetV2_LayerBatch_TL": 6,
+  "MobileNetV2_LayerBatch_FT": 5
+ },
+ "minutos": 5.1,
+ "accuracy": 0.9858,
+ "precision_macro": 0.986,
+ "recall_macro": 0.9858,
+ "f1_macro": 0.9859,
+ "errores": 32,
+ "azar": 0.3333,
+ "matriz_confusion": [
+  [
+   734,
+   4,
+   10
+  ],
+  [
+   0,
+   735,
+   9
+  ],
+  [
+   4,
+   5,
+   759
+  ]
+ ],
+ "clases": [
+  "Boot",
+  "Sandal",
+  "Shoe"
+ ]
+}
