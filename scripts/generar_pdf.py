@@ -24,6 +24,32 @@ NOTEBOOKS = [
     ("02_estrategia2_transfer",  "Estrategia 2 - redes pre-entrenadas"),
 ]
 
+IMPRESION = """
+<style>
+  /* Las líneas largas de código se cortaban por la derecha al imprimir */
+  pre, code, .highlight pre, .jp-OutputArea-output pre, div.output_area pre {
+      white-space: pre-wrap !important;
+      word-break: break-word !important;
+      overflow-wrap: anywhere !important;
+      font-size: 8.5pt !important;
+  }
+  .jp-Cell, .jp-OutputArea-child, div.cell, img { page-break-inside: avoid; }
+  img, svg { max-width: 100% !important; height: auto !important; }
+  body { -webkit-print-color-adjust: exact; }
+  @page { margin: 1.4cm; }
+</style>
+"""
+
+
+def ajustar_para_imprimir(html_path):
+    """Inyecta estilos de impresión en el HTML que genera nbconvert."""
+    t = html_path.read_text(encoding="utf-8")
+    if IMPRESION in t:
+        return
+    t = t.replace("</head>", IMPRESION + "</head>", 1) if "</head>" in t else IMPRESION + t
+    html_path.write_text(t, encoding="utf-8")
+
+
 def a_pdf(html_path, pdf_path):
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                     f"--print-to-pdf={pdf_path}", f"file://{html_path}"],
@@ -38,6 +64,8 @@ for nombre, titulo in NOTEBOOKS:
                                 "--output-dir", str(TRABAJO), str(origen)],
                        capture_output=True, text=True)
     h, p = TRABAJO / f"{nombre}.html", TRABAJO / f"{nombre}.pdf"
+    if h.exists():
+        ajustar_para_imprimir(h)
     if h.exists() and a_pdf(h, p):
         print(f"OK  {titulo:<40} {p.stat().st_size//1024:>5} KB")
         piezas.append((p, titulo))
