@@ -1,6 +1,6 @@
 {
  "estrategia": "E1 - CNN residual desde cero",
- "arquitectura": "res2_3etapas: {'etapas': (32, 64, 128), 'bloques_por_etapa': 2}",
+ "arquitectura": "res5_3bloques: {'etapas': (32, 64, 128), 'bloques_por_etapa': 3}",
  "regularizacion": [
   "batch_norm",
   "early_stopping",
@@ -10,16 +10,16 @@
   128,
   128
  ],
- "optimizador": "Adam",
- "learning_rate": 0.001,
+ "optimizador": "SGD",
+ "learning_rate": 0.01,
  "batch_size": 32,
- "params": 697955,
- "epocas": 29,
- "minutos": 6.5,
- "accuracy": 0.9916,
- "precision_macro": 0.9917,
- "recall_macro": 0.9916,
- "f1_macro": 0.9916,
+ "params": 1086819,
+ "epocas": 26,
+ "minutos": 7.6,
+ "accuracy": 0.9889,
+ "precision_macro": 0.989,
+ "recall_macro": 0.989,
+ "f1_macro": 0.989,
  "azar": 0.3333,
  "matriz_confusion": [
   [
@@ -28,14 +28,14 @@
    2
   ],
   [
-   0,
-   734,
+   1,
+   733,
    10
   ],
   [
-   2,
-   5,
-   761
+   6,
+   6,
+   756
   ]
  ],
  "clases": [
