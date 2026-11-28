@@ -35,6 +35,32 @@ IMPRESION = """
   }
   .jp-Cell, .jp-OutputArea-child, div.cell, img { page-break-inside: avoid; }
   img, svg { max-width: 100% !important; height: auto !important; }
+
+  /* Las tablas anchas (Styler de pandas) se quedaban dentro de un contenedor con
+     scroll lateral, así que al imprimir se cortaba la última columna. Se quita el
+     scroll y se encoge la tabla lo justo para que quepa entera. */
+  .jp-OutputArea-output, .jp-OutputArea-child, .jp-RenderedHTMLCommon,
+  div.output_subarea, div.output_area, div.output_html {
+      overflow: visible !important;
+      overflow-x: visible !important;
+      max-width: 100% !important;
+      width: auto !important;
+  }
+  /* Solo las tablas de salida se encogen; las escritas en markdown se dejan como están. */
+  .jp-OutputArea-output table, div.output_area table, div.output_html table, table.dataframe {
+      font-size: 7.2pt !important;
+      border-collapse: collapse !important;
+      max-width: 100% !important;
+      width: auto !important;
+      table-layout: auto !important;
+  }
+  .jp-OutputArea-output table th, .jp-OutputArea-output table td,
+  div.output_area table th, div.output_area table td,
+  table.dataframe th, table.dataframe td {
+      padding: 1.5px 4px !important;
+      line-height: 1.25 !important;
+  }
+
   body { -webkit-print-color-adjust: exact; }
   @page { margin: 1.4cm; }
 </style>
