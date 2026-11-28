@@ -5,3 +5,5 @@ my_dataset/
 .ipynb_checkpoints/
 __pycache__/
 .DS_Store
+# resultados/: se versionan los .json de histories y metricas.
+# Los .keras siguen ignorados por la regla de arriba: se anaden con 'git add -f'.

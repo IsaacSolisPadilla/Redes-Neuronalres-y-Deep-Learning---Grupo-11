@@ -1,0 +1,58 @@
+{
+ "estrategia": "E2 - ResNet50 preentrenada (TL + fine-tuning)",
+ "arquitectura": "ResNet50 (ImageNet) + GAP + BN + Dense(128, L2 1e-4) + BN + Dropout(0.3)",
+ "regularizacion": [
+  "data_augmentation",
+  "dropout",
+  "l2",
+  "early_stopping",
+  "backbone_congelado"
+ ],
+ "img_size": [
+  224,
+  224
+ ],
+ "optimizador": "Adam",
+ "learning_rate": {
+  "transfer_learning": 0.001,
+  "fine_tuning": 1e-05
+ },
+ "batch_size": 32,
+ "capas_descongeladas": "37/175 desde conv4_block4_out",
+ "params": 23859075,
+ "params_entrenables": 17451779,
+ "epocas": {
+  "ResNet50_LayerBatch": 10,
+  "ResNet50_LayerBatch_TL": 5,
+  "ResNet50_LayerBatch_FT": 5
+ },
+ "minutos": 10.1,
+ "accuracy": 0.9885,
+ "precision_macro": 0.9886,
+ "recall_macro": 0.9885,
+ "f1_macro": 0.9885,
+ "errores": 26,
+ "azar": 0.3333,
+ "matriz_confusion": [
+  [
+   742,
+   0,
+   6
+  ],
+  [
+   2,
+   735,
+   7
+  ],
+  [
+   1,
+   10,
+   757
+  ]
+ ],
+ "clases": [
+  "Boot",
+  "Sandal",
+  "Shoe"
+ ]
+}

@@ -23,8 +23,13 @@ Con 15 000 imágenes y solo 3 clases este problema es fácil: esperad accuracies
 
 | # | Arquitectura | Regularización | LR / Optim. | Épocas | Acc. val | Acc. test | Decisión |
 |---|---|---|---|---|---|---|---|
-| 0 | 3 bloques 32-64-128 | ninguna | 1e-3 Adam | | | — | baseline |
-| 1 | | | | | | — | |
+| 0 | 3 bloques 32-64-128, Flatten, Dense 128 (4,29 M parám.) | ninguna | 1e-3 Adam | 25 | 0.984 (ép. 16) | — | baseline. Sobreajuste desde la época 4 (mín. val_loss 0.075 → 0.187 al final; train acc 1.000). Siguiente: reducir la Dense (GAP / más bloques) |
+| 1 | GAP en vez de Flatten (110 K parám.) | ninguna | 1e-3 Adam | 25 | 0.957 (ép. 23) | — | descartado: le falta capacidad, aprende lento |
+| 2 | **4 bloques 32-64-128-256** (2,49 M parám.) | ninguna | 1e-3 Adam | 25 | **0.988** (ép. 23) | — | **elegida**: mejor val_acc, val_loss final 0.104 (vs 0.187) y -42 % parámetros |
+| 3 | 5 bloques 32-…-512 (2,62 M parám.) | ninguna | 1e-3 Adam | 25 | 0.980 (ép. 23) | — | descartado: mapa 4×4, pierde resolución |
+| 4 | anchura 64-128-256 (8,76 M parám.) | ninguna | 1e-3 Adam | 25 | 0.983 (ép. 23) | — | descartado: igual que el baseline con el doble de parámetros y tiempo |
+| 5 | kernel 5×5 (4,45 M parám.) | ninguna | 1e-3 Adam | 25 | 0.977 (ép. 20) | — | descartado: peor accuracy y más sobreajuste (val_loss final 0.218) |
+| 6 | 4 bloques (exp. 2) | … | | | | — | sección 4 (regularización) |
 
 Solo la fila final rellena *Acc. test*.
 
